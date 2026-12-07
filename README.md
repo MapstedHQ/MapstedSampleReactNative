@@ -13,10 +13,11 @@ correct sources, versions, and settings below — clone it, install, and run.
 
 | | Minimum |
 |---|---|
-| React Native | **0.76** (certified on **0.76.9**) — 0.74 and older cannot consume the 26.7.1 Android artifacts |
-| Android | `minSdkVersion` **26**; a **Material Components** app theme; Kotlin **1.9.25** (RN 0.76.9 default) with `-Xskip-metadata-version-check` |
-| iOS | deployment target **16.0**; CocoaPods; **New Architecture disabled** |
-| Node | 18+ |
+| React Native | **0.88** (this sample runs **0.88.1**, New Architecture) |
+| Android | `minSdkVersion` **26**; a **Material Components** app theme; JDK 17 |
+| iOS | deployment target **16.0**; CocoaPods; Xcode 16 or later |
+| Node | 22.11+ |
+| Ruby (for CocoaPods via Bundler) | 3.1+ |
 
 ## Getting started
 
@@ -35,15 +36,13 @@ This sample's `ios/Podfile` is already set up with everything the SDK needs:
 
 - the **26.7.1** spec source `source 'https://github.com/MapstedHQ/podspec.git'`
   (the universal device+simulator XCFrameworks live here — **not** in `Mapsted/podspec-simulator`, which has no 26.7.1);
-- `platform :ios, '16.0'`;
-- **`ENV['RCT_NEW_ARCH_ENABLED'] = '0'`** — the Mapsted bridge is a legacy (paper) native module, and
-  RN 0.76 turns the New Architecture on by default, which leaves the module unregistered and makes the
-  map silently fail to open. Disabling it (parity with Android's `newArchEnabled=false`) is required.
+- `platform :ios, '16.0'`.
 
 Install the pods:
 
 ```sh
-cd ios && pod install
+bundle install
+cd ios && bundle exec pod install
 ```
 
 The iOS licence (`ios/*.key`) is added to *Copy Bundle Resources*, and the required
@@ -53,9 +52,8 @@ terminates the app on location access without them.
 
 ### Step 3 — Android
 
-The Android project is already configured with `minSdkVersion 26`, a Material Components theme, the
-Kotlin `-Xskip-metadata-version-check` flag, and the demo licence in
-`android/app/src/main/assets/`.
+The Android project is already configured with `minSdkVersion 26`, a Material Components theme, and
+the demo licence in `android/app/src/main/assets/`.
 
 ### Step 4 — Run
 
