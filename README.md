@@ -5,8 +5,9 @@ A runnable sample for the Mapsted **React Native** library
 (built on the native Mapsted SDK **26.7.1**). This repository is already configured with the
 correct sources, versions, and settings below — clone it, install, and run.
 
-> Using the SDK requires a valid Mapsted commercial licence. This sample ships with a **demo**
-> licence for the demo property (Square One). For the full integration guide, see the
+> Using the SDK requires a valid Mapsted commercial licence. The Android project ships with a
+> **demo** licence for the demo property (Square One); for iOS you add your own licence (Step 2).
+> For the full integration guide, see the
 > [Mapsted React Native documentation](https://developer.mapsted.com/mobile-sdk/getting-started/react-native-getting-started/).
 
 ## Requirements
@@ -45,8 +46,12 @@ bundle install
 cd ios && bundle exec pod install
 ```
 
-The iOS licence (`ios/*.key`) is added to *Copy Bundle Resources*, and the required
-`Info.plist` usage-description keys (`NSLocationWhenInUseUsageDescription`,
+**iOS licence (required).** This repository does not include an iOS licence. Save the iOS licence
+issued by Mapsted for your bundle id as `ios/ios_licence (2).key` — the Xcode project already lists
+that file under *Copy Bundle Resources*, so the build fails until the file is there. To get a
+licence, contact Mapsted at info@mapsted.com.
+
+The required `Info.plist` usage-description keys (`NSLocationWhenInUseUsageDescription`,
 `NSBluetoothAlwaysUsageDescription`, `NSMotionUsageDescription`) are already present — iOS
 terminates the app on location access without them.
 
