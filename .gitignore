@@ -77,3 +77,6 @@ yarn-error.log
 # Local CocoaPods checkouts and Android build output
 /ios/Pods
 android/app/release/
+
+# your own Mapsted iOS licence (see README Step 2) — never commit it
+ios/*.key
