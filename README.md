@@ -2,7 +2,7 @@
 
 A runnable sample for the Mapsted **React Native** library
 [`@mapsted/maps-react-native`](https://www.npmjs.com/package/@mapsted/maps-react-native)
-(built on the native Mapsted SDK **26.7.1**). This repository is already configured with the
+(built on the native Mapsted SDK **26.11.1**). This repository is already configured with the
 correct sources, versions, and settings below — clone it, install, and run.
 
 > Using the SDK requires a valid Mapsted commercial licence. The Android project ships with a
@@ -28,15 +28,15 @@ correct sources, versions, and settings below — clone it, install, and run.
 npm install
 ```
 
-The Mapsted wrapper (`@mapsted/maps-react-native@26.7.2`) is already declared in `package.json`
+The Mapsted wrapper (`@mapsted/maps-react-native@26.11.1`) is already declared in `package.json`
 and resolves from the public npm registry — no extra install command is needed.
 
 ### Step 2 — iOS pods
 
 This sample's `ios/Podfile` is already set up with everything the SDK needs:
 
-- the **26.7.1** spec source `source 'https://github.com/MapstedHQ/podspec.git'`
-  (the universal device+simulator XCFrameworks live here — **not** in `Mapsted/podspec-simulator`, which has no 26.7.1);
+- the **26.11.1** spec source `source 'https://github.com/MapstedHQ/podspec.git'`
+  (the universal device+simulator XCFrameworks live here — **not** in `Mapsted/podspec-simulator`, which has no 26.11.1);
 - `platform :ios, '16.0'`.
 
 Install the pods:
